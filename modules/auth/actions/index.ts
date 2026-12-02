@@ -39,9 +39,9 @@ export async function signIn(callbackURL:string="/",provider:"google"|"github") 
     return result.url;
 }
 
-export async function signOut(callbackURL:string="/sign-in") {
+export async function signOut() {
    await auth.api.signOut({
         headers:await headers(),
     });
-    redirect(callbackURL);
+    redirect("/sign-in");
 }
